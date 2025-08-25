@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+
+{% block title %}Add Device - Calibration Tracker{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-plus me-2"></i>Add New Calibration Device
+                </h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" id="deviceForm">
+                    <div class="row">
+                        <!-- Basic Information -->
+                        <div class="col-md-6 mb-3">
+                            <label for="instrument_name" class="form-label">
+                                <i class="fas fa-microchip me-1"></i>Instrument Name *
+                            </label>
+                            <input type="text" class="form-control" id="instrument_name" name="instrument_name" required>
+                            <div class="form-text">e.g., Patient Monitor, HPLC, Centrifuge</div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="serial_number" class="form-label">
+                                <i class="fas fa-barcode me-1"></i>Serial Number *
+                            </label>
+                            <input type="text" class="form-control" id="serial_number" name="serial_number" required>
+                            <div class="form-text">Unique identifier for the device</div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="machine_code" class="form-label">
+                                <i class="fas fa-code me-1"></i>Machine Code *
+                            </label>
+                            <input type="text" class="form-control" id="machine_code" name="machine_code" required>
+                            <div class="form-text">Internal company code (e.g., CL-G12-PAM-Aurora-12/01)</div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="location" class="form-label">
+                                <i class="fas fa-map-marker-alt me-1"></i>Location *
+                            </label>
+                            <select class="form-select" id="location" name="location" required>
+                                <option value="">Select Location</option>
+                                <option value="Clinical Unit">Clinical Unit</option>
+                                <option value="Laboratory">Laboratory</option>
+                                <option value="HPLC Lab">HPLC Lab</option>
+                                <option value="LC-MS/MS Lab">LC-MS/MS Lab</option>
+                                <option value="In-Vitro Preparation Lab">In-Vitro Preparation Lab</option>
+                                <option value="In-Vivo Preparation Lab">In-Vivo Preparation Lab</option>
+                                <option value="Samples Storage Room">Samples Storage Room</option>
+                                <option value="Maintenance Room">Maintenance Room</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="calibration_parameter" class="form-label">
+                                <i class="fas fa-cogs me-1"></i>Calibration Parameter *
+                            </label>
+                            <select class="form-select" id="calibration_parameter" name="calibration_parameter" required>
+                                <option value="">Select Parameter</option>
+                                <option value="Temperature">Temperature</option>
+                                <option value="Pressure">Pressure</option>
+                                <option value="Weight">Weight</option>
+                                <option value="pH">pH</option>
+                                <option value="Conductivity">Conductivity</option>
+                                <option value="Timer">Timer</option>
+                                <option value="RPM">RPM</option>
+                                <option value="Wavelength">Wavelength</option>
+                                <option value="Full validation">Full validation</option>
+                                <option value="HPLC Calibration">HPLC Calibration</option>
+                                <option value="LC/MSMS Calibration">LC/MSMS Calibration</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="frequency" class="form-label">
+                                <i class="fas fa-calendar-alt me-1"></i>Calibration Frequency *
+                            </label>
+                            <select class="form-select" id="frequency" name="frequency" required>
+                                <option value="Annually">Annually</option>
+                                <option value="Semi-annually">Semi-annually</option>
+                                <option value="Quarterly">Quarterly</option>
+                                <option value="Monthly">Monthly</option>
+                                <option value="Weekly">Weekly</option>
+                                <option value="Daily">Daily</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="calibration_company" class="form-label">
+                                <i class="fas fa-building me-1"></i>Calibration Company *
+                            </label>
+                            <input type="text" class="form-control" id="calibration_company" name="calibration_company" required>
+                            <div class="form-text">Company performing the calibration</div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="company_phone" class="form-label">
+                                <i class="fas fa-phone me-1"></i>Company Phone
+                            </label>
+                            <input type="tel" class="form-control" id="company_phone" name="company_phone">
+                            <div class="form-text">Contact number for calibration company</div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="calibration_date" class="form-label">
+                                <i class="fas fa-calendar me-1"></i>Last Calibration Date *
+                            </label>
+                            <input type="date" class="form-control" id="calibration_date" name="calibration_date" required>
+                            <div class="form-text">Date when device was last calibrated</div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="due_date_preview" class="form-label">
+                                <i class="fas fa-clock me-1"></i>Next Due Date (Preview)
+                            </label>
+                            <input type="text" class="form-control" id="due_date_preview" readonly>
+                            <div class="form-text">Automatically calculated based on frequency</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="comments" class="form-label">
+                            <i class="fas fa-comment me-1"></i>Comments
+                        </label>
+                        <textarea class="form-control" id="comments" name="comments" rows="3" 
+                                  placeholder="Additional notes, special requirements, or observations..."></textarea>
+                    </div>
+                    
+                    <hr class="my-4">
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('devices') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Devices
+                        </a>
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-save me-2"></i>Add Device
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Help Card -->
+        <div class="card mt-4 border-info">
+            <div class="card-header bg-info text-white">
+                <h6 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>Tips for Adding Devices
+                </h6>
+            </div>
+            <div class="card-body">
+                <ul class="mb-0">
+                    <li><strong>Serial Number:</strong> Must be unique across all your devices</li>
+                    <li><strong>Machine Code:</strong> Use your company's internal coding system</li>
+                    <li><strong>Due Date:</strong> Automatically calculated based on frequency and last calibration date</li>
+                    <li><strong>Comments:</strong> Add any special notes or requirements for this device</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Auto-calculate due date when calibration date or frequency changes
+document.getElementById('calibration_date').addEventListener('change', calculateDueDate);
+document.getElementById('frequency').addEventListener('change', calculateDueDate);
+
+function calculateDueDate() {
+    const calibrationDate = document.getElementById('calibration_date').value;
+    const frequency = document.getElementById('frequency').value;
+    
+    if (calibrationDate && frequency) {
+        const calDate = new Date(calibrationDate);
+        let dueDate = new Date(calDate);
+        
+        switch(frequency) {
+            case 'Annually':
+                dueDate.setFullYear(dueDate.getFullYear() + 1);
+                break;
+            case 'Semi-annually':
+                dueDate.setMonth(dueDate.getMonth() + 6);
+                break;
+            case 'Quarterly':
+                dueDate.setMonth(dueDate.getMonth() + 3);
+                break;
+            case 'Monthly':
+                dueDate.setMonth(dueDate.getMonth() + 1);
+                break;
+            case 'Weekly':
+                dueDate.setDate(dueDate.getDate() + 7);
+                break;
+            case 'Daily':
+                dueDate.setDate(dueDate.getDate() + 1);
+                break;
+        }
+        
+        document.getElementById('due_date_preview').value = dueDate.toLocaleDateString('en-US', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+    }
+}
+
+// Form validation
+document.getElementById('deviceForm').addEventListener('submit', function(e) {
+    const serialNumber = document.getElementById('serial_number').value.trim();
+    const machineCode = document.getElementById('machine_code').value.trim();
+    
+    if (serialNumber.length < 3) {
+        e.preventDefault();
+        alert('Serial number must be at least 3 characters long.');
+        document.getElementById('serial_number').focus();
+        return false;
+    }
+    
+    if (machineCode.length < 5) {
+        e.preventDefault();
+        alert('Machine code must be at least 5 characters long.');
+        document.getElementById('machine_code').focus();
+        return false;
+    }
+});
+</script>
+{% endblock %} 

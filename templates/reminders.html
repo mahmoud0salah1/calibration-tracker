@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+
+{% block title %}Calibration Reminders - Calibration Tracker{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="mb-3">
+            <i class="fas fa-bell me-2"></i>Calibration Reminders
+        </h2>
+        <p class="text-muted">Devices due for calibration within the next 90 days.</p>
+    </div>
+</div>
+
+<!-- LAB Devices -->
+{% if lab_devices %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card border-primary">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-flask me-2"></i>LAB Devices Due for Calibration
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>Instrument Name</th>
+                                <th>Serial Number</th>
+                                <th>Machine Code</th>
+                                <th>Location</th>
+                                <th>Calibration Parameter</th>
+                                <th>Calibration Company</th>
+                                <th>Due Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for device in lab_devices %}
+                            <tr>
+                                <td>{{ device.instrument_name }}</td>
+                                <td><code>{{ device.serial_number }}</code></td>
+                                <td><code>{{ device.machine_code }}</code></td>
+                                <td>
+                                    <span class="badge bg-info">{{ device.location }}</span>
+                                </td>
+                                <td>{{ device.calibration_parameter }}</td>
+                                <td>{{ device.calibration_company }}</td>
+                                <td>
+                                    <span class="fw-bold">{{ device.due_date }}</span>
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('edit_device', device_id=device.id) }}" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- NON-LAB Devices -->
+{% if other_devices %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card border-warning">
+            <div class="card-header bg-warning text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-microchip me-2"></i>NON-LAB Devices Due for Calibration
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-warning">
+                            <tr>
+                                <th>Instrument Name</th>
+                                <th>Serial Number</th>
+                                <th>Machine Code</th>
+                                <th>Location</th>
+                                <th>Calibration Parameter</th>
+                                <th>Calibration Company</th>
+                                <th>Due Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for device in other_devices %}
+                            <tr>
+                                <td>{{ device.instrument_name }}</td>
+                                <td><code>{{ device.serial_number }}</code></td>
+                                <td><code>{{ device.machine_code }}</code></td>
+                                <td>
+                                    <span class="badge bg-secondary">{{ device.location }}</span>
+                                </td>
+                                <td>{{ device.calibration_parameter }}</td>
+                                <td>{{ device.calibration_company }}</td>
+                                <td>
+                                    <span class="fw-bold">{{ device.due_date }}</span>
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('edit_device', device_id=device.id) }}" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- No Reminders -->
+{% if not lab_devices and not other_devices %}
+<div class="row">
+    <div class="col-12">
+        <div class="card border-success">
+            <div class="card-body text-center py-5">
+                <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                <h5 class="text-success">All Good!</h5>
+                <p class="text-muted">No devices are due for calibration within the next 90 days.</p>
+                <a href="{{ url_for('devices') }}" class="btn btn-outline-success">
+                    <i class="fas fa-list me-2"></i>View All Devices
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Summary Cards -->
+{% if lab_devices or other_devices %}
+<div class="row mt-4">
+    <div class="col-md-4 mb-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body text-center">
+                <h4 class="mb-0">{{ (lab_devices|length) + (other_devices|length) }}</h4>
+                <p class="mb-0">Total Devices Due</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-3">
+        <div class="card bg-info text-white">
+            <div class="card-body text-center">
+                <h4 class="mb-0">{{ lab_devices|length }}</h4>
+                <p class="mb-0">LAB Devices</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body text-center">
+                <h4 class="mb-0">{{ other_devices|length }}</h4>
+                <p class="mb-0">NON-LAB Devices</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Action Buttons -->
+<div class="row mt-4">
+    <div class="col-12 text-center">
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-outline-primary" onclick="exportReminders()">
+                <i class="fas fa-download me-2"></i>Export Reminders
+            </button>
+            <button type="button" class="btn btn-outline-primary" onclick="printReminders()">
+                <i class="fas fa-print me-2"></i>Print Reminders
+            </button>
+            <button type="button" class="btn btn-outline-primary" onclick="sendEmailReminders()">
+                <i class="fas fa-envelope me-2"></i>Send Email
+            </button>
+            <a href="{{ url_for('send_reminders') }}" class="btn btn-outline-success">
+                <i class="fas fa-paper-plane me-2"></i>Send Auto Reminders
+            </a>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Email Modal -->
+<div class="modal fade" id="emailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Email Calibration Reminders</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="emailRecipients" class="form-label">Recipients (comma-separated)</label>
+                    <input type="email" class="form-control" id="emailRecipients" 
+                           placeholder="email1@company.com, email2@company.com" multiple>
+                </div>
+                <div class="mb-3">
+                    <label for="emailSubject" class="form-label">Subject</label>
+                    <input type="text" class="form-control" id="emailSubject" 
+                           value="Calibration Reminders - {{ current_user.company_name }}">
+                </div>
+                <div class="mb-3">
+                    <label for="emailBody" class="form-label">Message</label>
+                    <textarea class="form-control" id="emailBody" rows="5">The following devices are due for calibration within 90 days:
+
+{% if lab_devices %}
+LAB Devices:
+{% for device in lab_devices %}
+- {{ device.instrument_name }} ({{ device.serial_number }}) - Due: {{ device.due_date }}
+{% endfor %}
+
+{% endif %}
+{% if other_devices %}
+NON-LAB Devices:
+{% for device in other_devices %}
+- {{ device.instrument_name }} ({{ device.serial_number }}) - Due: {{ device.due_date }}
+{% endfor %}
+{% endif %}
+
+Please schedule calibration appointments accordingly.</textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="sendEmail()">
+                    <i class="fas fa-paper-plane me-2"></i>Send Email
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function exportReminders() {
+    const labDevices = {{ lab_devices|tojson }};
+    const otherDevices = {{ other_devices|tojson }};
+    
+    let csv = [];
+    
+    // Add headers
+    csv.push('Device Type,Instrument Name,Serial Number,Machine Code,Location,Calibration Parameter,Calibration Company,Due Date');
+    
+    // Add LAB devices
+    labDevices.forEach(device => {
+        csv.push(`LAB,${device.instrument_name},${device.serial_number},${device.machine_code},${device.location},${device.calibration_parameter},${device.calibration_company},${device.due_date}`);
+    });
+    
+    // Add NON-LAB devices
+    otherDevices.forEach(device => {
+        csv.push(`NON-LAB,${device.instrument_name},${device.serial_number},${device.machine_code},${device.location},${device.calibration_parameter},${device.calibration_company},${device.due_date}`);
+    });
+    
+    const csvContent = csv.join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'calibration_reminders.csv';
+    a.click();
+    window.URL.revokeObjectURL(url);
+}
+
+function printReminders() {
+    window.print();
+}
+
+function sendEmailReminders() {
+    const emailModal = new bootstrap.Modal(document.getElementById('emailModal'));
+    emailModal.show();
+}
+
+function sendEmail() {
+    const recipients = document.getElementById('emailRecipients').value;
+    const subject = document.getElementById('emailSubject').value;
+    const body = document.getElementById('emailBody').value;
+    
+    if (!recipients) {
+        alert('Please enter at least one email address.');
+        return;
+    }
+    
+    // Create mailto link
+    const mailtoLink = `mailto:${recipients}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.open(mailtoLink);
+    
+    // Close modal
+    const emailModal = bootstrap.Modal.getInstance(document.getElementById('emailModal'));
+    emailModal.hide();
+}
+</script>
+{% endblock %} 

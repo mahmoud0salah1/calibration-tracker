@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - Calibration Tracker{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8 text-center">
+        <div class="card border-0 shadow-lg">
+            <div class="card-body p-5">
+                <h1 class="display-4 text-primary mb-4">
+                    <i class="fas fa-tools me-3"></i>Calibration Tracker
+                </h1>
+                <p class="lead mb-4">
+                    Professional calibration management system for medical devices, laboratory equipment, and industrial instruments.
+                    Track, manage, and never miss a calibration deadline again.
+                </p>
+                
+                <div class="row mb-5">
+                    <div class="col-md-4">
+                        <div class="text-center mb-3">
+                            <i class="fas fa-microchip fa-3x text-primary mb-3"></i>
+                            <h5>Device Management</h5>
+                            <p class="text-muted">Add unlimited devices with comprehensive tracking</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center mb-3">
+                            <i class="fas fa-bell fa-3x text-warning mb-3"></i>
+                            <h5>Smart Reminders</h5>
+                            <p class="text-muted">Automated notifications for upcoming calibrations</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center mb-3">
+                            <i class="fas fa-building fa-3x text-success mb-3"></i>
+                            <h5>Multi-Company</h5>
+                            <p class="text-muted">Separate data for different organizations</p>
+                        </div>
+                    </div>
+                </div>
+
+                {% if not current_user.is_authenticated %}
+                <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+                    <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg px-4 me-sm-3">
+                        <i class="fas fa-user-plus me-2"></i>Get Started
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg px-4">
+                        <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                    </a>
+                </div>
+                {% else %}
+                <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg px-4 me-sm-3">
+                        <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                    </a>
+                    <a href="{{ url_for('devices') }}" class="btn btn-outline-primary btn-lg px-4">
+                        <i class="fas fa-microchip me-2"></i>Manage Devices
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-lg-12">
+        <h2 class="text-center mb-4">Key Features</h2>
+        <div class="row">
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="fas fa-database fa-2x text-info mb-3"></i>
+                        <h6>Unlimited Devices</h6>
+                        <p class="small text-muted">Add as many devices as you need with no restrictions</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="fas fa-calendar-alt fa-2x text-success mb-3"></i>
+                        <h6>Automatic Scheduling</h6>
+                        <p class="small text-muted">Smart due date calculation based on calibration frequency</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="fas fa-chart-line fa-2x text-warning mb-3"></i>
+                        <h6>Real-time Monitoring</h6>
+                        <p class="small text-muted">Track calibration status and upcoming deadlines</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="fas fa-shield-alt fa-2x text-danger mb-3"></i>
+                        <h6>Secure & Private</h6>
+                        <p class="small text-muted">Each company's data is completely isolated and secure</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

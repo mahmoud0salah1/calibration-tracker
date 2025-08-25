@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Calibration Tracker{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="mb-3">
+            <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+        </h2>
+        <p class="text-muted">Welcome back, {{ current_user.company_name }}! Here's your calibration overview.</p>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4 class="mb-0">{{ devices|length }}</h4>
+                        <p class="mb-0">Total Devices</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-microchip fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4 class="mb-0">{{ due_soon|length }}</h4>
+                        <p class="mb-0">Due Soon (90 days)</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-exclamation-triangle fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4 class="mb-0">{{ active_devices }}</h4>
+                        <p class="mb-0">Active Devices</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-check-circle fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4 class="mb-0">{{ lab_devices }}</h4>
+                        <p class="mb-0">Lab Devices</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-flask fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-bolt me-2"></i>Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ url_for('add_device') }}" class="btn btn-primary">
+                        <i class="fas fa-plus me-1"></i>Add New Device
+                    </a>
+                    <a href="{{ url_for('devices') }}" class="btn btn-outline-primary">
+                        <i class="fas fa-list me-1"></i>View All Devices
+                    </a>
+                    <a href="{{ url_for('reminders') }}" class="btn btn-outline-warning">
+                        <i class="fas fa-bell me-1"></i>View Reminders
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Devices Due Soon -->
+{% if due_soon %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card border-warning">
+            <div class="card-header bg-warning text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Devices Due for Calibration Soon
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-warning">
+                            <tr>
+                                <th>Instrument Name</th>
+                                <th>Serial Number</th>
+                                <th>Location</th>
+                                <th>Due Date</th>
+                                <th>Days Left</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for device in due_soon %}
+                            <tr>
+                                <td>{{ device.instrument_name }}</td>
+                                <td><code>{{ device.serial_number }}</code></td>
+                                <td>{{ device.location }}</td>
+                                <td>{{ device.due_date.strftime('%A, %B %d, %Y') }}</td>
+                                <td>
+                                    <span class="badge bg-warning">Due Soon</span>
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('edit_device', device_id=device.id) }}" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Recent Devices -->
+{% if devices %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-clock me-2"></i>Recently Added Devices
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Instrument Name</th>
+                                <th>Serial Number</th>
+                                <th>Location</th>
+                                <th>Calibration Date</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for device in devices[:5] %}
+                            <tr>
+                                <td>{{ device.instrument_name }}</td>
+                                <td><code>{{ device.serial_number }}</code></td>
+                                <td>{{ device.location }}</td>
+                                <td>{{ device.calibration_date.strftime('%B %d, %Y') }}</td>
+                                <td>{{ device.due_date.strftime('%B %d, %Y') }}</td>
+                                <td>
+                                    <span class="badge bg-{{ 'success' if device.status == 'Active' else 'secondary' }}">
+                                        {{ device.status }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% if devices|length > 5 %}
+                <div class="text-center mt-3">
+                    <a href="{{ url_for('devices') }}" class="btn btn-outline-primary">
+                        View All {{ devices|length }} Devices
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %} 

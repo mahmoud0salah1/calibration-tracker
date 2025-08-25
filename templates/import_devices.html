@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block title %}Import Devices - Calibration Tracker{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-file-excel me-2"></i>Import Devices from Excel
+                </h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" enctype="multipart/form-data" id="importForm">
+                    <div class="mb-4">
+                        <label for="file" class="form-label">
+                            <i class="fas fa-upload me-1"></i>Select Excel File (.xlsx or .xls)
+                        </label>
+                        <input type="file" class="form-control" id="file" name="file" accept=".xlsx,.xls" required>
+                        <div class="form-text">Maximum file size: 16MB</div>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-upload me-2"></i>Import Devices
+                        </button>
+                    </div>
+                </form>
+                
+                <hr class="my-4">
+                
+                <div class="d-flex justify-content-between">
+                    <a href="{{ url_for('devices') }}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Devices
+                    </a>
+                    <a href="{{ url_for('download_template') }}" class="btn btn-outline-success">
+                        <i class="fas fa-download me-2"></i>Download Template
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Excel Format Requirements -->
+        <div class="card mt-4 border-info">
+            <div class="card-header bg-info text-white">
+                <h6 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>Smart Excel Import - Any Format!
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-success">
+                    <h6><i class="fas fa-magic me-2"></i>Smart Column Detection</h6>
+                    <p class="mb-0">Our system automatically detects and maps your Excel columns! You don't need to follow a specific template.</p>
+                </div>
+                
+                <h6>Essential Columns (System will try to find these):</h6>
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Required Field</th>
+                                <th>System Looks For</th>
+                                <th>Examples</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="table-danger">
+                                <td class="fw-bold text-dark"><strong>Instrument Name</strong></td>
+                                <td>instrument name, device, equipment, name</td>
+                                <td>Patient Monitor, HPLC System</td>
+                            </tr>
+                            <tr class="table-danger">
+                                <td class="fw-bold text-dark"><strong>Serial Number</strong></td>
+                                <td>serial number, serial, id, device id</td>
+                                <td>Ma21050070056, HPLC001</td>
+                            </tr>
+                            <tr class="table-danger">
+                                <td class="fw-bold text-dark"><strong>Calibration Date</strong></td>
+                                <td>calibration date, date, cal date</td>
+                                <td>2025-01-15, 15/01/2025</td>
+                            </tr>
+                            <tr class="table-warning">
+                                <td class="fw-bold text-dark"><strong>Other Fields</strong></td>
+                                <td>location, company, frequency, etc.</td>
+                                <td>Optional - system will use defaults</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="alert alert-info mt-3">
+                    <h6><i class="fas fa-lightbulb me-2"></i>How It Works:</h6>
+                    <ol class="mb-0">
+                        <li><strong>Upload any Excel file</strong> - no specific format required</li>
+                        <li><strong>System scans your columns</strong> and shows what it found</li>
+                        <li><strong>Smart mapping</strong> - automatically matches columns to fields</li>
+                        <li><strong>Missing data filled</strong> with sensible defaults</li>
+                        <li><strong>Multiple date formats</strong> supported automatically</li>
+                    </ol>
+                </div>
+                
+                <div class="alert alert-warning mt-3">
+                    <h6><i class="fas fa-exclamation-triangle me-2"></i>Important Notes:</h6>
+                    <ul class="mb-0">
+                        <li><strong>Only 3 fields are essential:</strong> Instrument Name, Serial Number, Calibration Date</li>
+                        <li><strong>Serial Numbers must be unique</strong> - duplicates will be skipped</li>
+                        <li><strong>Any date format works:</strong> YYYY-MM-DD, DD/MM/YYYY, MM/DD/YYYY, etc.</li>
+                        <li><strong>Missing fields get defaults:</strong> Location="General", Frequency="Annually", etc.</li>
+                        <li><strong>Empty rows are automatically skipped</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sample Data -->
+        <div class="card mt-4 border-success">
+            <div class="card-header bg-success text-white">
+                <h6 class="mb-0">
+                    <i class="fas fa-table me-2"></i>Sample Data Format
+                </h6>
+            </div>
+            <div class="card-body">
+                <p>Your Excel file should look like this:</p>
+                <div class="table-responsive">
+                    <table class="table table-sm table-bordered">
+                        <thead class="table-success">
+                            <tr>
+                                <th>Instrument Name</th>
+                                <th>Serial Number</th>
+                                <th>Machine Code</th>
+                                <th>Location</th>
+                                <th>Calibration Parameter</th>
+                                <th>Frequency</th>
+                                <th>Calibration Company</th>
+                                <th>Company Phone</th>
+                                <th>Calibration Date</th>
+                                <th>Comments</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Patient Monitor</td>
+                                <td>Ma21050070056</td>
+                                <td>CL-G12-PAM-Aurora-12/01</td>
+                                <td>Clinical Unit</td>
+                                <td>Full validation</td>
+                                <td>Annually</td>
+                                <td>Cairo Uni</td>
+                                <td>+20123456789</td>
+                                <td>2025-01-15</td>
+                                <td>Critical device</td>
+                            </tr>
+                            <tr>
+                                <td>HPLC System</td>
+                                <td>HPLC001</td>
+                                <td>LB-F10-HPLC-SHI/01</td>
+                                <td>HPLC Lab</td>
+                                <td>HPLC Calibration</td>
+                                <td>Annually</td>
+                                <td>Medika Scientific</td>
+                                <td>+20123456790</td>
+                                <td>2025-02-20</td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('importForm').addEventListener('submit', function(e) {
+    const fileInput = document.getElementById('file');
+    const file = fileInput.files[0];
+    
+    if (!file) {
+        e.preventDefault();
+        alert('Please select a file to upload.');
+        return false;
+    }
+    
+    // Check file size (16MB = 16 * 1024 * 1024 bytes)
+    if (file.size > 16 * 1024 * 1024) {
+        e.preventDefault();
+        alert('File size must be less than 16MB.');
+        return false;
+    }
+    
+    // Check file extension
+    const allowedExtensions = ['.xlsx', '.xls'];
+    const fileName = file.name.toLowerCase();
+    const hasValidExtension = allowedExtensions.some(ext => fileName.endsWith(ext));
+    
+    if (!hasValidExtension) {
+        e.preventDefault();
+        alert('Please select an Excel file (.xlsx or .xls).');
+        return false;
+    }
+    
+    // Show loading message
+    const submitBtn = this.querySelector('button[type="submit"]');
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Processing...';
+    submitBtn.disabled = true;
+});
+</script>
+{% endblock %} 

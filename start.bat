@@ -1,0 +1,9 @@
+@echo off
+echo Starting Calibration Tracker...
+echo.
+echo Installing dependencies...
+pip install -r requirements.txt
+echo.
+echo Starting application...
+python run.py
+pause 
